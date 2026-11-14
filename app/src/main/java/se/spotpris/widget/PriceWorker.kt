@@ -39,16 +39,18 @@ class PriceWorker(context: Context, params: WorkerParameters): Worker(context,pa
     if(json==null || cache.getString("area","")!=area) emptyList() else {
      val arr=JSONObject(json).getJSONObject("currencies").getJSONObject("SEK").getJSONArray("prices")
      (0 until arr.length()).mapNotNull { i -> val o=arr.getJSONObject(i); if(o.isNull("price")) null else Price(OffsetDateTime.parse(o.getString("time")).toInstant(),o.getDouble("price")) }
-      .filter { it.time >= Instant.now().minusSeconds(15*60) && it.time < Instant.now().plusSeconds(36*3600) }.sortedBy { it.time }
+      .filter { it.time >= Instant.now().minusSeconds(15*60) && it.time < Instant.now().plusSeconds(24*3600) }.sortedBy { it.time }
     }
    } catch(e:Exception) { emptyList() }
    val duration=settings.getInt("duration",120)
-   val best=findBest(points,duration)
+   val now=Instant.now()
+   val top=findTopThree(points,duration,now)
+   val best=top.firstOrNull()
    val current=points.lastOrNull { it.time<=Instant.now() } ?: points.firstOrNull()
    val stale=System.currentTimeMillis()-cache.getLong("fetched",0)>45*60*1000
    val timeFmt=DateTimeFormatter.ofPattern("EEE HH:mm").withZone(ZoneId.of("Europe/Stockholm"))
    val header=if(current==null) "$area · Inga prisdata" else "$area · ${current.value.roundToInt()} öre/kWh${if(stale) " · äldre data" else ""}"
-   val message=if(best==null) "Inga kompletta ${duration}-minutersperioder tillgängliga" else "Billigast: ${timeFmt.format(best.first)} · ${best.second.roundToInt()} öre/kWh i snitt (${duration} min)"
+   val message=if(top.isEmpty()) "Inga kompletta ${duration}-minutersperioder inom 24 h" else top.mapIndexed { index, period -> "${index+1}. ${timeFmt.format(period.first)} · ${period.second.roundToInt()} öre/kWh" }.joinToString("\n") + "\nSnittpris · ${duration} min"
    for(id in ids) {
     val rv=RemoteViews(context.packageName,R.layout.widget)
     rv.setTextViewText(R.id.header,header)
@@ -57,18 +59,28 @@ class PriceWorker(context: Context, params: WorkerParameters): Worker(context,pa
     manager.updateAppWidget(id,rv)
    }
   }
-  fun findBest(points:List<Price>,minutes:Int):Pair<Instant,Double>? {
+  fun findTopThree(points:List<Price>,minutes:Int,now:Instant=Instant.now()):List<Pair<Instant,Double>> {
    val slots=minutes/15
-   if(slots<1 || points.size<slots) return null
-   var best:Pair<Instant,Double>?=null
+   if(slots<1 || points.size<slots) return emptyList()
+   val horizon=now.plusSeconds(24*3600)
+   val candidates=mutableListOf<Pair<Instant,Double>>()
    for(i in 0..points.size-slots) {
-    if(points[i].time < Instant.now().minusSeconds(60)) continue
     val window=points.subList(i,i+slots)
+    val start=window.first().time
+    if(start<now || start.plusSeconds(minutes*60L)>horizon) continue
     if(window.zipWithNext().any { (a,b)-> b.time.epochSecond-a.time.epochSecond!=900L }) continue
-    val avg=window.map { it.value }.average()
-    if(best==null || avg<best.second) best=window.first().time to avg
+    candidates.add(start to window.map { it.value }.average())
    }
-   return best
+   val selected=mutableListOf<Pair<Instant,Double>>()
+   for(candidate in candidates.sortedWith(compareBy<Pair<Instant,Double>> { it.second }.thenBy { it.first })) {
+    val end=candidate.first.plusSeconds(minutes*60L)
+    if(selected.none { other ->
+      val otherEnd=other.first.plusSeconds(minutes*60L)
+      candidate.first<otherEnd && other.first<end
+    }) selected.add(candidate)
+    if(selected.size==3) break
+   }
+   return selected
   }
   fun drawChart(points:List<Price>,best:Instant?,minutes:Int):Bitmap {
    val w=680; val h=210
