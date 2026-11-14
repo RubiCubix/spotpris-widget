@@ -3,8 +3,8 @@
 Android home-screen widget displaying Nord Pool spot prices using spotpris.nu.
 
 - Default area: SE3
-- Rolling chart: up to 36 hours of published prices
-- Finds cheapest contiguous 2-hour dishwasher window (configurable, 15–360 minutes)
+- Rolling chart: upcoming 24 hours of published prices
+- Shows the top 3 non-overlapping cheapest contiguous dishwasher windows over the next 24 hours (configurable, 15–360 minutes)
 - WorkManager refresh and cached display
 
 ## Build
