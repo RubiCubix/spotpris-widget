@@ -1,1 +1,116 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_bg" android:layout_width="match_parent" android:layout_height="match_parent"><TextView android:id="@+id/header" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SE3 · Hämtar priser…" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/><ImageView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitXY" android:contentDescription="Prisgraf"/><TextView android:id="@+id/recommendation" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Väntar på prisdata" android:textColor="#B9F6CA" android:textSize="12sp" android:maxLines="4"/></LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:padding="10dp" android:background="@drawable/widget_bg"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:id="@+id/header" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="SE3 · Hämtar priser…" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="fitXY" android:contentDescription="Prisgraf för 24 timmar"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="horizontal" android:layoutDirection="ltr" android:weightSum="96"
+            android:baselineAligned="false">
+            <TextView android:id="@+id/slot_0" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_1" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_2" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_3" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_4" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_5" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_6" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_7" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_8" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_9" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_10" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_11" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_12" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_13" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_14" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_15" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_16" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_17" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_18" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_19" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_20" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_21" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_22" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_23" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_24" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_25" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_26" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_27" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_28" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_29" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_30" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_31" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_32" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_33" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_34" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_35" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_36" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_37" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_38" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_39" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_40" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_41" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_42" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_43" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_44" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_45" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_46" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_47" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_48" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_49" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_50" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_51" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_52" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_53" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_54" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_55" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_56" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_57" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_58" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_59" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_60" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_61" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_62" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_63" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_64" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_65" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_66" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_67" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_68" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_69" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_70" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_71" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_72" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_73" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_74" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_75" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_76" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_77" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_78" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_79" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_80" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_81" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_82" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_83" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_84" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_85" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_86" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_87" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_88" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_89" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_90" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_91" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_92" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_93" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_94" style="@style/ChartTouchSlot" />
+            <TextView android:id="@+id/slot_95" style="@style/ChartTouchSlot" />
+        </LinearLayout>
+    </FrameLayout>
+    <TextView android:id="@+id/recommendation" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Väntar på prisdata"
+        android:textColor="#B9F6CA" android:textSize="12sp" android:maxLines="4"/>
+    <TextView android:id="@+id/selected_price" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:text="Tryck på grafen för valfri starttid" android:textColor="#FFBE52" android:textSize="12sp"/>
+</LinearLayout>
